@@ -1,0 +1,105 @@
+<div class="user-infos-dialog">
+
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "USER_INFOS" | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-content">
+
+    @if (user()) {
+    <div class="user-info-card">
+      <div class="user-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div class="user-details">
+        <div class="info-row">
+          <div class="info-label">
+            <mat-icon>badge</mat-icon>
+            <span>{{ "USER_FIRSTNAME" | translate }}</span>
+          </div>
+          @if (isEditing()) {
+          <div class="info-value">
+            <input matInput [(ngModel)]="editedUser.firstname" class="edit-input">
+          </div>
+          } @else {
+          <div class="info-value">{{ user().firstname }}</div>
+          }
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <mat-icon>badge</mat-icon>
+            <span>{{ "USER_LASTNAME" | translate }}</span>
+          </div>
+          @if (isEditing()) {
+          <div class="info-value">
+            <input matInput [(ngModel)]="editedUser.lastname" class="edit-input">
+          </div>
+          } @else {
+          <div class="info-value">{{ user().lastname }}</div>
+          }
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <mat-icon>email</mat-icon>
+            <span>{{ "USER_EMAIL" | translate }}</span>
+          </div>
+          <div class="info-value">{{ user().email }}</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">
+            <mat-icon>security</mat-icon>
+            <span>{{ "ROLES" | translate }}</span>
+          </div>
+          <div class="info-value">
+            <div class="roles-container">
+              @for (role of user().roles; track role) {
+              <span class="role-badge">{{ role | translate }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-actions">
+        @if (isEditing()) {
+        <button mat-flat-button class="save-btn" (click)="save()">
+          <mat-icon>save</mat-icon>
+          {{ "SAVE" | translate }}
+        </button>
+        <button mat-stroked-button class="cancel-btn" (click)="cancel()">
+          <mat-icon>close</mat-icon>
+          {{ "CANCEL" | translate }}
+        </button>
+        } @else {
+        <button mat-flat-button class="edit-btn" (click)="edit()">
+          <mat-icon>edit</mat-icon>
+          {{ "EDIT" | translate }}
+        </button>
+        <button mat-flat-button class="change-password-btn" (click)="changePassword()">
+          <mat-icon>lock</mat-icon>
+          {{ "CHANGE_PASSWORD" | translate }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    @if (!user()) {
+    <div class="empty-state">
+      <mat-icon>person_off</mat-icon>
+      <p>{{ "USER_NOT_FOUND" | translate }}</p>
+    </div>
+    }
+  </div>
+</div>

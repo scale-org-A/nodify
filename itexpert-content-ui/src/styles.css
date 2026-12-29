@@ -1,0 +1,59 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #6fb506; /* Vert foncé riche pour le rôle principal */
+  --secondary: #609a05; /* Vert légèrement plus clair pour le rôle secondaire */
+  --danger: #ff0707; /* Rouge profond pour signaler un danger */
+  --warn: #f69738; /* Jaune chaud pour un avertissement */
+  --disabled: #686262; /* Gris chaud pour une desactivation */
+  --table-row-primary: rgb(255, 204, 229);  /* Rose très clair pour les zones de tableau, lisible et contrasté sur fond blanc et noir */
+  --table-row-secondary: rgb(244, 194, 213);/* Rose pâle, pour alterner avec la ligne primaire sans perturber la lecture */
+  --table-row-header: rgb(180, 82, 128);     /* Rose soutenu, pour marquer les en-têtes de tableau avec distinction */
+}
+
+@import 'ngx-toastr/toastr';
+
+@import 'codemirror/lib/codemirror';
+@import 'codemirror/addon/display/fullscreen';
+
+@import 'codemirror/theme/material';
+@import 'codemirror/theme/idea';
+@import 'codemirror/theme/monokai';
+
+@import 'tables.css';
+@import 'headers.css';
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 128px);
+
+  .content-wrapper {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--background-color);
+  }
+}
+
+:root {
+  --primary-color: #3f51b5;
+  --background-color: #f5f5f5;
+  --text-color: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #303030;
+    --text-color: #fff;
+  }
+}

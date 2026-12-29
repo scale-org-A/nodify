@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:latest
+    volumes:
+      - mongo:/data/db
+      - mongo-conf:/data/configdb
+
+  nodify-core:
+    build:
+      dockerfile: Dockerfile-core
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URL: "${MONGO_URL:-mongodb://mongo:27017/nodify}"
+      ADMIN_PWD: "${ADMIN_PWD:-Admin123}"
+      CORE_URL: "${CORE_URL:-http://localhost:8080}"
+      API_URL: "${API_URL:-http://localhost:9080}"
+      STUDIO_URL: "${STUDIO_URL:-http://localhost:80}"
+      TZ: "${TZ:-Europe/Paris}"
+    expose:
+      - "8080"
+
+  nodify-api:
+    build:
+      dockerfile: Dockerfile-api
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URL: "${MONGO_URL:-mongodb://mongo:27017/nodify}"
+      TZ: "${TZ:-Europe/Paris}"
+    expose:
+      - "1080"
+    ports:
+      - 9080:1080
+
+  nodify-ui:
+    build:
+      dockerfile: Dockerfile-ui
+    depends_on:
+      - nodify-core
+      - nodify-api
+    ports:
+      - 80:80
+    environment:
+      CORE_URL: "${CORE_URL:-http://nodify-core:8080}"
+      API_URL: "${API_URL:-http://localhost:1080}"
+
+volumes:
+  mongo:
+  mongo-conf:

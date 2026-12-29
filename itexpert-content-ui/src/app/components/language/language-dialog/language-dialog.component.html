@@ -1,0 +1,70 @@
+<div class="language-dialog">
+
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>language</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "LANGUAGE" | translate }}</span>
+      </div>
+    </div>
+    <button mat-icon-button class="close-btn" (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <div class="language-form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ "LANGUAGE_CODE" | translate }}</mat-label>
+        <input matInput [ngModel]="language().code" (ngModelChange)="updateCode($event)" required
+          [readonly]="language().id">
+        <mat-icon matSuffix>code</mat-icon>
+        <mat-hint *ngIf="!language().id">
+          {{ "LANGUAGE_CODE_HINT" | translate }}
+        </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ "LANGUAGE_NAME" | translate }}</mat-label>
+        <input matInput [ngModel]="language().name" (ngModelChange)="updateName($event)" required>
+        <mat-icon matSuffix>label</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ "LANGUAGE_DESCRIPTION" | translate }}</mat-label>
+        <input matInput [ngModel]="language().description" (ngModelChange)="updateDescription($event)">
+        <mat-icon matSuffix>description</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ "LANGUAGE_URL_ICON" | translate }}</mat-label>
+        <input matInput [ngModel]="language().urlIcon" (ngModelChange)="updateUrlIcon($event)">
+        <mat-icon matSuffix>image</mat-icon>
+      </mat-form-field>
+
+      <div class="icon-preview" *ngIf="language().urlIcon">
+        <span class="preview-label">
+          {{ "ICON_PREVIEW" | translate }}:
+        </span>
+        <img [src]="language().urlIcon" [alt]="language().code" class="preview-image">
+      </div>
+
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-stroked-button class="cancel-btn" (click)="cancel()">
+      <mat-icon>close</mat-icon>
+      {{ "CANCEL" | translate }}
+    </button>
+
+    <button mat-flat-button class="save-btn" (click)="validate()" [disabled]="!isFormValid()">
+      <mat-icon>save</mat-icon>
+      {{ "SAVE" | translate }}
+    </button>
+
+  </div>
+</div>

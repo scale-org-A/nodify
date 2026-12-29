@@ -1,0 +1,139 @@
+<div class="values-dialog">
+
+  <!-- En-tête -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>attach_money</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "VALUES" | translate }}</span>
+      </div>
+    </div>
+    <button mat-icon-button class="close-btn" (click)="cancel()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Contenu -->
+  <div mat-dialog-content class="dialog-content">
+
+    <!-- Bouton d'ajout icone -->
+    @if (userAccessService.canEdit()) {
+    <div class="add-button-container">
+      <button mat-icon-button color="primary" (click)="addNewRow()" [matTooltip]="'ADD_VALUE' | translate">
+        <mat-icon>add_circle</mat-icon>
+      </button>
+    </div>
+    }
+
+    <!-- Tableau des valeurs -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <mat-icon>list</mat-icon>
+        {{ 'VALUES_LIST' | translate }}
+      </h3>
+
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="dataSource()" class="values-table">
+
+          <ng-container matColumnDef="Key">
+            <th mat-header-cell *matHeaderCellDef>
+              <div class="header-content">
+                <mat-icon>vpn_key</mat-icon>
+                <span>{{ "KEY" | translate }}</span>
+              </div>
+            </th>
+            <td mat-cell *matCellDef="let element" class="key-cell">
+              @if (editingItem() === element) {
+              <mat-form-field appearance="outline" class="inline-edit-field">
+                <mat-label>{{ "KEY" | translate }}</mat-label>
+                <input matInput [(ngModel)]="element.key" [placeholder]="'KEY' | translate" required>
+              </mat-form-field>
+              } @else {
+              <span class="key-text" [title]="element.key">{{ element.key }}</span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="Value">
+            <th mat-header-cell *matHeaderCellDef>
+              <div class="header-content">
+                <mat-icon>text_fields</mat-icon>
+                <span>{{ "VALUE" | translate }}</span>
+              </div>
+            </th>
+            <td mat-cell *matCellDef="let element" class="value-cell">
+              @if (editingItem() === element) {
+              <mat-form-field appearance="outline" class="inline-edit-field">
+                <mat-label>{{ "VALUE" | translate }}</mat-label>
+                <input matInput [(ngModel)]="element.value" [placeholder]="'VALUE' | translate" required>
+              </mat-form-field>
+              } @else {
+              <span class="value-text" [title]="element.value">{{ element.value }}</span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="Actions">
+            <th mat-header-cell *matHeaderCellDef>
+              <div class="header-content">
+                <mat-icon>settings</mat-icon>
+                <span>{{ "ACTIONS" | translate }}</span>
+              </div>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <div class="actions-cell">
+                @if (editingItem() === element) {
+                <button mat-icon-button class="save-btn" (click)="saveEdit(element)" [matTooltip]="'SAVE' | translate">
+                  <mat-icon>check</mat-icon>
+                </button>
+                <button mat-icon-button class="cancel-btn" (click)="cancelEdit()" [matTooltip]="'CANCEL' | translate">
+                  <mat-icon>close</mat-icon>
+                </button>
+                } @else {
+                @if (userAccessService.canEdit()) {
+                <button mat-icon-button class="edit-btn" (click)="startEdit(element)" [matTooltip]="'EDIT' | translate">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button class="delete-btn" (click)="remove(element.key)"
+                  [matTooltip]="'DELETE' | translate">
+                  <mat-icon>delete</mat-icon>
+                </button>
+                }
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.granted-row]="row.IsGranted"
+            [class.editing-row]="editingItem() === row" class="table-row">
+          </tr>
+        </table>
+
+        <!-- Message si aucune donnée -->
+        @if (dataSource().data.length === 0) {
+        <div class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>{{ 'NO_VALUES' | translate }}</p>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions en bas -->
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-stroked-button class="cancel-btn" (click)="cancel()">
+      <mat-icon>close</mat-icon>
+      {{ "CANCEL" | translate }}
+    </button>
+    @if (userAccessService.canEdit() && hasChanges()) {
+    <button mat-flat-button class="save-btn" (click)="validate()">
+      <mat-icon>save</mat-icon>
+      <span>{{ "SAVE" | translate }}</span>
+    </button>
+    }
+  </div>
+</div>

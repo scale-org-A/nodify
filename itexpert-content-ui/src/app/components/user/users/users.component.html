@@ -1,0 +1,136 @@
+<div class="users-dialog">
+
+  <!-- En-tête -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>people</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "USERS" | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Actions dans l'en-tête -->
+    @if (userAccessService.isAdmin()) {
+    <div class="header-actions">
+      <button mat-fab class="create-fab" (click)="create()" [matTooltip]="'CREATE_USER' | translate">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+    }
+  </div>
+
+  <!-- Contenu -->
+  <div class="dialog-content">
+
+    <!-- Tableau des utilisateurs -->
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="dataSource()" class="users-table">
+
+        <!-- Colonne Prénom -->
+        <ng-container matColumnDef="Firstname">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">badge</mat-icon>
+              <span>{{ "USER_FIRSTNAME" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="name-cell">
+            <span class="user-name">{{ element.firstname }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Nom -->
+        <ng-container matColumnDef="Lastname">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">badge</mat-icon>
+              <span>{{ "USER_LASTNAME" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="name-cell">
+            <span class="user-name">{{ element.lastname }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Email -->
+        <ng-container matColumnDef="Email">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">email</mat-icon>
+              <span>{{ "EMAIL" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="email-cell">
+            <span class="email-text" [title]="element.email">{{ element.email }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Rôle -->
+        <ng-container matColumnDef="Role">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">security</mat-icon>
+              <span>{{ "ROLE" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="role-badge" [class.admin-role]="element.roles?.includes('ADMIN')">
+              {{ element.roles[0] | translate }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Actions -->
+        <ng-container matColumnDef="Actions">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">settings</mat-icon>
+              <span>{{ "ACTIONS" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="actions-cell">
+
+              <!-- Édition -->
+              @if (userAccessService.isAdmin()) {
+              <button mat-icon-button class="action-icon-btn" (click)="update(element)"
+                [matTooltip]="'EDIT' | translate">
+                <mat-icon class="text-primary">edit</mat-icon>
+              </button>
+              }
+
+              <!-- Suppression (sauf admin) -->
+              @if (userAccessService.isAdmin() && !element.roles?.includes('ADMIN')) {
+              <button mat-icon-button class="action-icon-btn" (click)="delete(element)"
+                [matTooltip]="'DELETE' | translate">
+                <mat-icon class="text-danger">delete</mat-icon>
+              </button>
+              }
+
+              <!-- Activation/Désactivation (sauf admin) -->
+              @if (userAccessService.isAdmin() && !element.roles?.includes('ADMIN')) {
+              <mat-slide-toggle [checked]="element.validated" (change)="activate(element)"
+                [matTooltip]="(element.validated ? 'DEACTIVATE' : 'ACTIVATE') | translate" color="primary">
+              </mat-slide-toggle>
+              }
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.granted-row]="row.IsGranted"
+          class="user-row"></tr>
+      </table>
+
+      <!-- Message si aucun utilisateur -->
+      @if (dataSource().data.length === 0) {
+      <div class="empty-state">
+        <mat-icon>people_outline</mat-icon>
+        <p>{{ 'NO_USERS' | translate }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

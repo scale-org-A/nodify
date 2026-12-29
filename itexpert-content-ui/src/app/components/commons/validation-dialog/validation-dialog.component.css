@@ -1,0 +1,61 @@
+@import '../commons.css';
+
+.dialog-content {
+  height: calc(90vh - 172px);
+  padding: 20px 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.validation-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  margin: 0 auto;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.logo-container {
+  margin-bottom: 24px;
+
+  img {
+    width: 100px;
+    height: auto;
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+}
+
+.message-container {
+  text-align: center;
+
+  p, div {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+}
+
+/* Ajustement des boutons */
+.dialog-actions {
+  padding: 16px 24px;
+
+  .cancel-btn, .save-btn {
+    min-width: 100px;
+    height: 40px;
+  }
+}

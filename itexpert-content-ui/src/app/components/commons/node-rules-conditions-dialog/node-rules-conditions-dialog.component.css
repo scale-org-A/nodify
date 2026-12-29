@@ -1,0 +1,97 @@
+@import '../commons.css';
+
+.type-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 20px;
+}
+
+.rule-item {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.rule-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rule-field {
+  /* SUPPRIMÉ : toutes les redéfinitions de ::ng-deep (déjà dans commons) */
+
+  &.name-field { flex: 2; min-width: 180px; }
+  &.operator-field { flex: 1; min-width: 100px; }
+  &.value-field { flex: 1; min-width: 180px; }
+  &.behavior-field { flex: 2; min-width: 160px; }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  min-width: 130px;
+
+  ::ng-deep .mat-checkbox-label {
+    font-size: 0.85rem;
+    color: #333;
+  }
+}
+
+.checkbox-cell {
+  display: flex;
+  align-items: center;
+  min-width: 140px;
+  height: 48px;
+  margin-left: 4px;
+}
+
+.rule-activate-checkbox {
+  ::ng-deep .mat-checkbox-layout {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  ::ng-deep .mat-checkbox-label {
+    font-size: 0.85rem;
+    color: #333;
+    white-space: nowrap;
+    margin-left: 4px;
+  }
+}
+
+/* Style spécifique pour le bouton de suppression dans les règles */
+.delete-rule-btn {
+  width: 28px; /* Réduit pour correspondre aux autres boutons */
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f44336;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+
+  mat-icon {
+    font-size: 18px; /* Réduit pour correspondre */
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &:hover {
+    background: #ffebee;
+  }
+}

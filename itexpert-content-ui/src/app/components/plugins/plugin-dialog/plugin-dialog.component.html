@@ -1,0 +1,79 @@
+<div class="plugin-dialog">
+
+  <!-- En-tête IDENTIQUE aux autres pages -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>extension</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "PLUGIN" | translate }}</span>
+        @if (plugin.name) {
+        <span class="title-code">({{ plugin.name }})</span>
+        }
+      </div>
+    </div>
+    <button mat-icon-button class="close-btn" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Contenu -->
+  <div class="dialog-content" [class.fullscreen]="isFullscreen()">
+
+    <!-- Section informations (cachée en mode plein écran) -->
+    @if (!isFullscreen()) {
+    <div class="info-section">
+      <div class="form-row">
+        <div class="form-field">
+          <label>{{ "NAME" | translate }} *</label>
+          <input [(ngModel)]="plugin.name" [placeholder]="'NAME' | translate" disabled="!userAccessService.isAdmin()"
+            required>
+        </div>
+
+        <div class="form-field">
+          <label>{{ "DESCRIPTION" | translate }}</label>
+          <input [(ngModel)]="plugin.description" [placeholder]="'DESCRIPTION' | translate"
+            disabled="!userAccessService.isAdmin()">
+        </div>
+      </div>
+    </div>
+    }
+
+    <!-- Section code -->
+    <div class="code-section">
+      <!-- Barre d'outils au-dessus du code -->
+      <div class="code-toolbar">
+        <!-- Bouton Enregistrer à gauche (icône seulement) -->
+        @if(userAccessService.isAdmin()) {
+        <button class="toolbar-btn save-icon-btn" (click)="validate()"
+          [disabled]="!plugin.name || plugin.name.trim().length === 0" [matTooltip]="'SAVE' | translate">
+          <mat-icon>save</mat-icon>
+        </button>
+        }
+
+        <!-- Bouton Agrandir à droite -->
+        <button class="toolbar-btn fullscreen-btn" (click)="toggleFullscreen()"
+          [matTooltip]="(isFullscreen() ? 'EXIT_FULLSCREEN' : 'ENTER_FULLSCREEN') | translate">
+          <mat-icon>{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+        </button>
+      </div>
+
+      <!-- Éditeur de code -->
+      <div class="code-editor-container">
+        <ngx-codemirror #codeMirror class="code-editor" [(ngModel)]="plugin.code" [options]="{
+            lineNumbers: true,
+            mode: 'javascript',
+            theme: 'material-darker',
+            autoRefresh: true,
+            lineWrapping: true,
+            tabSize: 2,
+            indentUnit: 2,
+            readOnly: !userAccessService.isAdmin()
+          }">
+        </ngx-codemirror>
+      </div>
+    </div>
+
+  </div>
+</div>

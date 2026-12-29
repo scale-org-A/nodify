@@ -1,0 +1,42 @@
+FROM maven:3.9.4-eclipse-temurin-21 AS build
+
+# Install Node.js pour Angular
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get update && apt-get install -y nodejs tzdata && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copier le pom parent et tous les modules nécessaires pour Maven multi-modules
+COPY pom.xml .
+COPY itexpert-content-parent ./itexpert-content-parent
+COPY itexpert-content-lib ./itexpert-content-lib
+COPY itexpert-content-core ./itexpert-content-core
+COPY itexpert-content-api ./itexpert-content-api
+COPY itexpert-content-ui ./itexpert-content-ui
+
+# Copier package.json pour Angular
+COPY itexpert-content-ui/package*.json ./itexpert-content-ui/
+
+# Installer les dépendances Angular
+RUN cd itexpert-content-ui && npm install
+
+# Build complet Maven
+RUN mvn clean package -DskipTests
+
+# Image finale runtime
+FROM eclipse-temurin:21
+
+ENV APP_HOME=/app
+RUN mkdir -p ${APP_HOME}/bin ${APP_HOME}/config ${APP_HOME}/logs
+
+# Copier uniquement le jar Core généré
+COPY --from=build /app/itexpert-content-core/target/*.jar ${APP_HOME}/bin/app.jar
+
+COPY itexpert-content-core/entrypoint.sh ${APP_HOME}
+RUN chmod +x ${APP_HOME}/entrypoint.sh
+
+EXPOSE 8080
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+HEALTHCHECK CMD curl --fail http://localhost:8080/health || exit 1

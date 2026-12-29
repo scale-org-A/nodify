@@ -1,0 +1,76 @@
+app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: 1000;
+  background: linear-gradient(135deg, var(--table-primary) 0%, #764ba2 100%);
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+app-header.hidden {
+  transform: translateY(-100%);
+}
+
+app-sidenav {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 60px;
+  width: 100%;
+  overflow-y: auto;
+  background-color: var(--secondary, #e199cb);
+  z-index: 900;
+  transition: top 0.3s ease, bottom 0.3s ease;
+}
+
+app-sidenav.header-hidden {
+  top: 0;
+}
+
+app-sidenav.footer-hidden {
+  bottom: 0;
+}
+
+app-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  z-index: 1000;
+  background-color: #f5f5f5;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+app-footer.hidden {
+  transform: translateY(100%);
+}
+
+.main-container {
+  margin-top: 60px;
+  margin-bottom: 60px;
+  min-height: calc(100vh - 120px);
+  transition: margin 0.3s ease;
+}
+
+.main-container.header-hidden {
+  margin-top: 0;
+}
+
+.main-container.footer-hidden {
+  margin-bottom: 0;
+}
+
+.main-container.header-hidden.footer-hidden {
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  padding: 20px;
+  background-color: white;
+  min-height: 100%;
+}

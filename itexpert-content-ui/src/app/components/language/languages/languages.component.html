@@ -1,0 +1,137 @@
+<div class="languages-dialog">
+
+  <!-- En-tête -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>language</mat-icon>
+      </div>
+      <div class="header-title">
+        <span class="title-main">{{ "LANGUAGES" | translate }}</span>
+      </div>
+    </div>
+
+    <!-- Actions dans l'en-tête -->
+    <div class="header-actions" *ngIf="userAccessService.isAdmin()">
+      <button
+        mat-fab
+        class="create-fab"
+        (click)="create()"
+        matTooltip="{{ 'CREATE_LANGUAGE' | translate }}">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenu -->
+  <div class="dialog-content">
+
+    <!-- Tableau des langues -->
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="dataSource" class="languages-table">
+
+        <!-- Colonne Code -->
+        <ng-container matColumnDef="Code">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">code</mat-icon>
+              <span>{{ "CODE" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="code-cell">
+            <span class="code-badge">{{ element.code }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Nom -->
+        <ng-container matColumnDef="Name">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">label</mat-icon>
+              <span>{{ "NAME" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="name-cell">
+            <div class="language-name">
+              @if(element.urlIcon) {
+              <img [src]="element.urlIcon" class="language-flag" alt="{{ element.code }}">
+              } @else {
+              <mat-icon class="flag-placeholder">flag</mat-icon>
+              }
+              <span>{{ element.name }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Colonne UrlIcon -->
+        <ng-container matColumnDef="UrlIcon">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">image</mat-icon>
+              <span>{{ "URL_ICON" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="url-cell">
+            <span class="url-text" [title]="element.urlIcon">{{ element.urlIcon || '-' }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Description -->
+        <ng-container matColumnDef="Description">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">description</mat-icon>
+              <span>{{ "DESCRIPTION" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element" class="description-cell">
+            <span class="description-text" [title]="element.description">{{ element.description || '-' }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Colonne Actions -->
+        <ng-container matColumnDef="Actions">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-content">
+              <mat-icon class="header-icon">settings</mat-icon>
+              <span>{{ "ACTIONS" | translate }}</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="actions-cell">
+              @if(userAccessService.isAdmin()) {
+              <button
+                mat-icon-button
+                class="action-icon-btn"
+                (click)="update(element)"
+                matTooltip="{{ 'EDIT' | translate }}">
+                <mat-icon class="text-primary">edit</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                class="action-icon-btn"
+                (click)="delete(element)"
+                matTooltip="{{ 'DELETE' | translate }}">
+                <mat-icon class="text-danger">delete</mat-icon>
+              </button>
+              }
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            [class.granted-row]="row.IsGranted"
+            class="language-row"></tr>
+      </table>
+
+      <!-- Message si aucune langue -->
+      <div class="empty-state" *ngIf="dataSource.data.length === 0">
+        <mat-icon>translate</mat-icon>
+        <p>{{ "NO_LANGUAGES" | translate }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
